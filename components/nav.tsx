@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Arrow, LogoMark } from "@/components/shared";
 
 export function Nav({ onCTA }: { onCTA: () => void }) {
@@ -24,16 +25,16 @@ export function Nav({ onCTA }: { onCTA: () => void }) {
   }, []);
 
   const link = (id: string, label: string) => (
-    <a className={"nav__link" + (active === id ? " nav__link--active" : "")} href={"#" + id}>{label}</a>
+    <Link className={"nav__link" + (active === id ? " nav__link--active" : "")} href={"/#" + id}>{label}</Link>
   );
 
   return (
     <nav className={"nav" + (scrolled ? " nav--scrolled" : "")} data-comment-anchor="nav">
       <div className="container nav__inner">
-        <a href="#top" className="nav__logo">
+        <Link href="/#top" className="nav__logo">
           <LogoMark size={26}/>
           <span>Uniserved</span>
-        </a>
+        </Link>
         <div className="nav__links">
           {link("solutions", "Solutions")}
           {link("services", "Services")}
@@ -44,7 +45,7 @@ export function Nav({ onCTA }: { onCTA: () => void }) {
           {link("company", "Company")}
         </div>
         <div className="nav__cta">
-          <a className="nav__link" href="#contact">Partner login</a>
+          <Link className="nav__link" href="/#contact">Client login</Link>
           <button className="btn btn--primary btn--sm" onClick={onCTA}>Request demo <Arrow/></button>
         </div>
       </div>
@@ -53,12 +54,54 @@ export function Nav({ onCTA }: { onCTA: () => void }) {
 }
 
 export function Footer() {
-  const cols = [
-    { h: "Solutions", links: ["For OEMs", "For Systems Integrators", "For Service Providers", "Joint GTM"] },
-    { h: "Services", links: ["On-demand field services", "Project delivery", "Warranty & lifecycle", "Staff augmentation", "Helpdesk & NOC/SOC"] },
-    { h: "Platform", links: ["Uniserved Matrix™ FSM", "Crowdsource API", "Supply Intelligence", "Governance framework", "API docs"] },
-    { h: "Ecosystem", links: ["TechLocal.in", "SkillFactory.in", "Kavach warranty", "Spare parts", "Partner portal"] },
-    { h: "Company", links: ["About Uniserved", "Leadership", "Newsroom", "Careers", "Contact"] },
+  const cols: { h: string; links: { label: string; href: string; external?: boolean }[] }[] = [
+    {
+      h: "Solutions",
+      links: [
+        { label: "For OEMs", href: "/#solutions" },
+        { label: "For Systems Integrators", href: "/#solutions" },
+        { label: "For Service Providers", href: "/#solutions" },
+        { label: "Joint GTM", href: "/#contact" },
+      ],
+    },
+    {
+      h: "Services",
+      links: [
+        { label: "On-demand field services", href: "/#services" },
+        { label: "Project delivery", href: "/#services" },
+        { label: "Warranty & lifecycle", href: "/#services" },
+        { label: "Staff augmentation", href: "/#services" },
+        { label: "Helpdesk & NOC/SOC", href: "/#services" },
+      ],
+    },
+    {
+      h: "Platform",
+      links: [
+        { label: "Uniserved Matrix™ FSM", href: "/#platform" },
+        { label: "Crowdsource API", href: "/#platform" },
+        { label: "Supply Intelligence", href: "/#platform" },
+        { label: "Governance framework", href: "/#platform" },
+        { label: "API docs", href: "/#platform" },
+      ],
+    },
+    {
+      h: "Ecosystem",
+      links: [
+        { label: "TechLocal.in", href: "https://techlocal.in", external: true },
+        { label: "SkillFactory.in", href: "https://skillfactory.in", external: true },
+        { label: "Kavach warranty", href: "https://kavach.techlocal.in", external: true },
+        { label: "Spare parts", href: "https://techlocal.in", external: true },
+        { label: "Partner portal", href: "https://techlocal.in", external: true },
+      ],
+    },
+    {
+      h: "Company",
+      links: [
+        { label: "About Uniserved", href: "/#company" },
+        { label: "Leadership", href: "/#company" },
+        { label: "Contact", href: "/#contact" },
+      ],
+    },
   ];
   return (
     <footer className="footer" data-comment-anchor="footer">
@@ -72,14 +115,29 @@ export function Footer() {
           {cols.map((c, i) => (
             <div className="footer__col" key={i}>
               <h5>{c.h}</h5>
-              <ul>{c.links.map((l, j) => <li key={j}><a>{l}</a></li>)}</ul>
+              <ul>
+                {c.links.map((link, j) => (
+                  <li key={j}>
+                    {link.external ? (
+                      <a href={link.href} target="_blank" rel="noopener noreferrer">
+                        {link.label}
+                      </a>
+                    ) : (
+                      <Link href={link.href}>{link.label}</Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
         <div className="footer__bottom">
           <div>© 2026 Uniserved Solutions Pvt. Ltd. · Mumbai, IN</div>
           <div style={{display: "flex", gap: 24}}>
-            <a>Privacy</a><a>Terms</a><a>Security</a><a>Compliance</a>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
+            <Link href="/security">Security</Link>
+            <Link href="/compliance">Compliance</Link>
           </div>
         </div>
       </div>

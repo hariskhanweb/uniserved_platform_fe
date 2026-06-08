@@ -169,6 +169,40 @@ export function IndustriesMarq() {
   );
 }
 
+function AvatarAshish() {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" style={{ width: "100%", height: "100%", color: "var(--bg)" }}>
+      <circle cx="24" cy="18" r="6" stroke="currentColor" strokeWidth="2.2" />
+      <path d="M12 36c0-4.5 4-8.5 9-8.5h6c5 0 9 4 9 8.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M24 27.5v5l-1.5 1.5h3l-1.5-1.5z" fill="currentColor" />
+    </svg>
+  );
+}
+
+function AvatarKartik() {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" style={{ width: "100%", height: "100%", color: "var(--bg)" }}>
+      <circle cx="24" cy="18" r="6" stroke="currentColor" strokeWidth="2.2" />
+      <path d="M20 18h1.5m5 0h1.5M23 18a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zm5 0a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M12 36c0-4.5 4-8.5 9-8.5h6c5 0 9 4 9 8.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M21.5 27.5l2.5 3 2.5-3" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+function AvatarTeam() {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" style={{ width: "100%", height: "100%", color: "var(--bg)" }}>
+      <circle cx="16" cy="21" r="4.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M8 36c0-3 2.5-5.5 5.5-5.5h5c3 0 5.5 2.5 5.5 5.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="32" cy="21" r="4.5" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M24 36c0-3 2.5-5.5 5.5-5.5h5c3 0 5.5 2.5 5.5 5.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="24" cy="17" r="5.5" stroke="currentColor" strokeWidth="2.2" fill="var(--bg-dark)" />
+      <path d="M13.5 38c0-4.5 4.5-8 10.5-8s10.5 3.5 10.5 8" stroke="currentColor" strokeWidth="2.2" fill="var(--bg-dark)" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function Company() {
   return (
     <section className="section" id="company" data-screen-label="09 Company" data-comment-anchor="company">
@@ -187,7 +221,7 @@ export function Company() {
               you can spin up like any other piece of cloud infrastructure."
             </p>
             <div className="about__attrib">
-              <div className="about__avatar"></div>
+              <div className="about__avatar" style={{ display: "grid", placeItems: "center", overflow: "hidden", padding: 4 }}><AvatarAshish /></div>
               <div>
                 <div className="about__name">Ashish Katkamwar</div>
                 <div className="about__role">Co-founder & CEO · Uniserved</div>
@@ -212,19 +246,19 @@ export function Company() {
 
         <div className="leaders">
           <div className="leader">
-            <div className="leader__avatar"></div>
+            <div className="leader__avatar" style={{ display: "grid", placeItems: "center", overflow: "hidden", padding: 4 }}><AvatarAshish /></div>
             <div className="leader__name">Ashish Katkamwar</div>
             <div className="leader__role">Co-founder & CEO</div>
             <p className="leader__bio">Leads commercial strategy, customer relationships and the OEM, SI and service-provider partnerships that anchor the business.</p>
           </div>
           <div className="leader">
-            <div className="leader__avatar"></div>
+            <div className="leader__avatar" style={{ display: "grid", placeItems: "center", overflow: "hidden", padding: 4 }}><AvatarKartik /></div>
             <div className="leader__name">Kartik Menon</div>
             <div className="leader__role">Co-founder & CTO</div>
             <p className="leader__bio">Drives the technology stack — Uniserved Matrix™ FSM, Crowdsource API, Supply Intelligence and the AI delivery framework.</p>
           </div>
           <div className="leader">
-            <div className="leader__avatar"></div>
+            <div className="leader__avatar" style={{ display: "grid", placeItems: "center", overflow: "hidden", padding: 4 }}><AvatarTeam /></div>
             <div className="leader__name">The Delivery Team</div>
             <div className="leader__role">100+ governance, PMO & field experts</div>
             <p className="leader__bio">Decades of combined experience running multi-geography rollouts for telecom, IT, solar and OEM after-sales programs.</p>
@@ -239,6 +273,13 @@ export function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  
+  // Validation errors state
+  const [errors, setErrors] = useState({
+    name: "",
+    email: "",
+  });
+
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -247,13 +288,43 @@ export function Contact() {
     scope: "Multi-city rollout",
     message: "",
   });
+
   const handleChange =
-    (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
+    (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
       setForm({ ...form, [k]: e.target.value });
+      if (k === "name" || k === "email") {
+        setErrors((prev) => ({ ...prev, [k]: "" }));
+      }
+    };
+
+  const validateForm = () => {
+    let valid = true;
+    const newErrors = { name: "", email: "" };
+
+    if (!form.name.trim()) {
+      newErrors.name = "Name is required";
+      valid = false;
+    }
+
+    const emailTrimmed = form.email.trim();
+    if (!emailTrimmed) {
+      newErrors.email = "Work email is required";
+      valid = false;
+    } else {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(emailTrimmed)) {
+        newErrors.email = "Please enter a valid email address";
+        valid = false;
+      }
+    }
+
+    setErrors(newErrors);
+    return valid;
+  };
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!form.name || !form.email) return;
+    if (!validateForm()) return;
 
     setIsSubmitting(true);
     setError(null);
@@ -332,12 +403,22 @@ export function Contact() {
               <form className="form" onSubmit={submit} noValidate>
                 <div className="form__row">
                   <div className="field">
-                    <label>Name</label>
-                    <input type="text" value={form.name} onChange={handleChange("name")} placeholder="Priya Sharma" required disabled={isSubmitting} />
+                    <label>Name <span style={{ color: "var(--accent)", marginLeft: 2 }}>*</span></label>
+                    <input type="text" value={form.name} onChange={handleChange("name")} placeholder="Priya Sharma" required disabled={isSubmitting} style={errors.name ? { borderBottomColor: "#ff6b6b" } : undefined} />
+                    {errors.name && (
+                      <span style={{ color: "#ff6b6b", fontSize: 11, marginTop: 4, fontWeight: 500 }}>
+                        {errors.name}
+                      </span>
+                    )}
                   </div>
                   <div className="field">
-                    <label>Work email</label>
-                    <input type="email" value={form.email} onChange={handleChange("email")} placeholder="priya@company.com" required disabled={isSubmitting} />
+                    <label>Work email <span style={{ color: "var(--accent)", marginLeft: 2 }}>*</span></label>
+                    <input type="email" value={form.email} onChange={handleChange("email")} placeholder="priya@company.com" required disabled={isSubmitting} style={errors.email ? { borderBottomColor: "#ff6b6b" } : undefined} />
+                    {errors.email && (
+                      <span style={{ color: "#ff6b6b", fontSize: 11, marginTop: 4, fontWeight: 500 }}>
+                        {errors.email}
+                      </span>
+                    )}
                   </div>
                 </div>
                 <div className="form__row">
