@@ -190,6 +190,16 @@ function AvatarKartik() {
   );
 }
 
+function AvatarDev() {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" style={{ width: "100%", height: "100%", color: "var(--bg)" }}>
+      <circle cx="24" cy="18" r="6" stroke="currentColor" strokeWidth="2.2" />
+      <path d="M12 36c0-4.5 4-8.5 9-8.5h6c5 0 9 4 9 8.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M22 28v5l2 2 2-2v-5z" fill="currentColor" />
+    </svg>
+  );
+}
+
 function AvatarTeam() {
   return (
     <svg viewBox="0 0 48 48" fill="none" style={{ width: "100%", height: "100%", color: "var(--bg)" }}>
@@ -256,6 +266,12 @@ export function Company() {
             <div className="leader__name">Kartik Menon</div>
             <div className="leader__role">Co-founder & CTO</div>
             <p className="leader__bio">Drives the technology stack — Uniserved Matrix™ FSM, Crowdsource API, Supply Intelligence and the AI delivery framework.</p>
+          </div>
+          <div className="leader">
+            <div className="leader__avatar" style={{ display: "grid", placeItems: "center", overflow: "hidden", padding: 4 }}><AvatarDev /></div>
+            <div className="leader__name">Dev Chakravorty</div>
+            <div className="leader__role">Co-founder & Director</div>
+            <p className="leader__bio">Leads strategic sales, enterprise alliances and corporate governance, drawing on over two decades of experience in IT services and consulting.</p>
           </div>
           <div className="leader">
             <div className="leader__avatar" style={{ display: "grid", placeItems: "center", overflow: "hidden", padding: 4 }}><AvatarTeam /></div>

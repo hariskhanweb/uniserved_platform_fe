@@ -719,7 +719,7 @@ h4 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
 .about__role { color: var(--ink-3); font-size: 13px; }
 
 .leaders {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px;
 }
 .leader {
   background: var(--bg-elev);
@@ -734,7 +734,8 @@ h4 { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
 .leader__name { margin-top: 16px; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
 .leader__role { margin-top: 4px; font-size: 13px; color: var(--ink-3); }
 .leader__bio { margin-top: 10px; font-size: 13px; color: var(--ink-2); line-height: 1.45; }
-@media (max-width: 900px) { .leaders { grid-template-columns: 1fr; } }
+@media (max-width: 1000px) { .leaders { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .leaders { grid-template-columns: 1fr; } }
 
 .savex-card {
   background: var(--bg-elev);
