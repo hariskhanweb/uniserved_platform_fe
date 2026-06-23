@@ -87,7 +87,7 @@ export function Platform() {
           <div style={{fontFamily: "var(--font-mono)", fontSize: 11.5, letterSpacing: "0.08em", textTransform: "uppercase", color: "rgba(244,241,234,0.6)"}}>
             Integrates with — ServiceNow · SAP · Salesforce · Zoho · Jira · Microsoft Dynamics · custom ITSM
           </div>
-          <a href="#contact" className="btn btn--ghost" style={{borderColor: "rgba(244,241,234,0.25)", color: "#F4F1EA"}}>
+          <a href="#contact" className="btn btn--ghost" style={{borderColor: "rgba(244,241,234,0.25)"}}>
             See the playbook <Arrow/>
           </a>
         </div>
@@ -106,7 +106,7 @@ export function AIFramework() {
     { n: "GOV · 03", t: "Reconciliation engine", d: "Per-task drawdown from your pre-paid wallet. Partners paid on milestone completion. No invoicing tail, no FX surprises." },
   ];
   return (
-    <section className="section" data-comment-anchor="ai-framework">
+    <section className="section" id="ai-framework" data-comment-anchor="ai-framework">
       <div className="container">
         <div className="sec-head">
           <div>

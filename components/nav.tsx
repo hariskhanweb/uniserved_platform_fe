@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Arrow, LogoMark } from "@/components/shared";
+import { Arrow } from "@/components/shared";
 
 export function Nav({ onCTA }: { onCTA: () => void }) {
   const [scrolled, setScrolled] = useState(false);
@@ -25,16 +25,16 @@ export function Nav({ onCTA }: { onCTA: () => void }) {
   }, []);
 
   const link = (id: string, label: string) => (
-    <Link className={"nav__link" + (active === id ? " nav__link--active" : "")} href={"/#" + id}>{label}</Link>
+    <a className={"nav__link" + (active === id ? " nav__link--active" : "")} href={"/#" + id}>{label}</a>
   );
 
   return (
     <nav className={"nav" + (scrolled ? " nav--scrolled" : "")} data-comment-anchor="nav">
       <div className="container nav__inner">
-        <Link href="/#top" className="nav__logo">
-          <LogoMark size={26}/>
-          <span>Uniserved</span>
-        </Link>
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/#top" className="nav__logo" style={{ display: "flex", alignItems: "center" }}>
+          <img src="/logo_dark.png" alt="Uniserved" style={{ height: "30px", width: "auto" }} />
+        </a>
         <div className="nav__links">
           {link("solutions", "Solutions")}
           {link("services", "Services")}
@@ -45,7 +45,7 @@ export function Nav({ onCTA }: { onCTA: () => void }) {
           {link("company", "Company")}
         </div>
         <div className="nav__cta">
-          <Link className="nav__link" href="/#contact">Client login</Link>
+          <a className="nav__link" href="https://matrix.uniserved.com/signin?type=customer">Client login</a>
           <button className="btn btn--primary btn--sm" onClick={onCTA}>Request demo <Arrow/></button>
         </div>
       </div>
@@ -80,7 +80,7 @@ export function Footer() {
         { label: "Uniserved Matrix™ FSM", href: "/#platform" },
         { label: "Crowdsource API", href: "/#platform" },
         { label: "Supply Intelligence", href: "/#platform" },
-        { label: "Governance framework", href: "/#platform" },
+        { label: "Governance framework", href: "/#ai-framework" },
         { label: "API docs", href: "/#platform" },
       ],
     },
@@ -91,7 +91,7 @@ export function Footer() {
         { label: "SkillFactory.in", href: "https://skillfactory.in", external: true },
         { label: "Kavach warranty", href: "https://kavach.techlocal.in", external: true },
         { label: "Spare parts", href: "https://techlocal.in", external: true },
-        { label: "Partner portal", href: "https://techlocal.in", external: true },
+        { label: "Partner portal", href: "https://matrix.uniserved.com/partner-login", external: true },
       ],
     },
     {
@@ -108,36 +108,39 @@ export function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div className="footer__brand">
-            <LogoMark size={32}/>
-            <h3>Uniserved</h3>
-            <p>India's field services backbone — assembled on demand, delivered with SLA ownership. Independent · founder-run · Mumbai HQ.</p>
+            <img src="/logo_dark.png" alt="Uniserved" style={{ height: "36px", width: "auto" }} />
+            <p style={{ marginTop: "16px" }}>India's field services backbone — assembled on demand, delivered with SLA ownership. Independent · founder-run · Mumbai HQ.</p>
           </div>
           {cols.map((c, i) => (
             <div className="footer__col" key={i}>
               <h5>{c.h}</h5>
               <ul>
-                {c.links.map((link, j) => (
-                  <li key={j}>
-                    {link.external ? (
-                      <a href={link.href} target="_blank" rel="noopener noreferrer">
-                        {link.label}
-                      </a>
-                    ) : (
-                      <Link href={link.href}>{link.label}</Link>
-                    )}
-                  </li>
-                ))}
+                {c.links.map((link, j) => {
+                  const isHash = link.href.includes("#");
+                  return (
+                    <li key={j}>
+                      {link.external || isHash ? (
+                        <a
+                          href={link.href}
+                          {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link href={link.href}>{link.label}</Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
         </div>
         <div className="footer__bottom">
-          <div>© 2026 Uniserved Solutions Pvt. Ltd. · Mumbai, IN</div>
+          <div>© 2026 Uniserved Tech Solutions Pvt Ltd. All rights reserved.</div>
           <div style={{display: "flex", gap: 24}}>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
-            <Link href="/security">Security</Link>
-            <Link href="/compliance">Compliance</Link>
+            <Link href="https://www.uniserved.com/privacy">Privacy Policy</Link>
+            <Link href="https://www.uniserved.com/terms">Terms of Service</Link>
           </div>
         </div>
       </div>
