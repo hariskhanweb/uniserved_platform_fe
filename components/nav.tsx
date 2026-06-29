@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Arrow } from "@/components/shared";
 
 export function Nav({ onCTA }: { onCTA: () => void }) {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -28,28 +31,87 @@ export function Nav({ onCTA }: { onCTA: () => void }) {
     <a className={"nav__link" + (active === id ? " nav__link--active" : "")} href={"/#" + id}>{label}</a>
   );
 
+  const mobileLink = (id: string, label: string) => (
+    <Link href={"/#" + id} className="nav__mobile-link" onClick={() => setMenuOpen(false)}>
+      {label}
+    </Link>
+  );
+
   return (
-    <nav className={"nav" + (scrolled ? " nav--scrolled" : "")} data-comment-anchor="nav">
-      <div className="container nav__inner">
-        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-        <a href="/#top" className="nav__logo" style={{ display: "flex", alignItems: "center" }}>
-          <img src="/logo_dark.png" alt="Uniserved" style={{ height: "30px", width: "auto" }} />
-        </a>
-        <div className="nav__links">
-          {link("solutions", "Solutions")}
-          {link("services", "Services")}
-          {link("platform", "Platform")}
-          {link("industries", "Industries")}
-          {link("ecosystem", "Ecosystem")}
-          {link("work", "Work")}
-          {link("company", "Company")}
+    <>
+      <nav className={"nav" + (scrolled ? " nav--scrolled" : "")} data-comment-anchor="nav">
+        <div className="container nav__inner">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/#top" className="nav__logo" style={{ display: "flex", alignItems: "center" }}>
+            <img src="/logo_dark.png" alt="Uniserved" style={{ height: "30px", width: "auto" }} />
+          </a>
+          <div className="nav__links">
+            {link("solutions", "Solutions")}
+            {link("services", "Services")}
+            {link("platform", "Platform")}
+            {link("industries", "Industries")}
+            {link("ecosystem", "Ecosystem")}
+            {link("work", "Work")}
+            {link("company", "Company")}
+            <Link href="/compliances" className={"nav__link" + (pathname === "/compliances" ? " nav__link--active" : "")}>
+              Compliances
+            </Link>
+          </div>
+          <div className="nav__cta">
+            <a className="nav__link nav__client-login" href="https://matrix.uniserved.com/signin?type=customer">Client login</a>
+            <button className="btn btn--primary btn--sm nav__cta-btn" onClick={onCTA}>Request demo <Arrow/></button>
+            <button 
+              className="nav__burger" 
+              onClick={() => setMenuOpen(!menuOpen)} 
+              aria-label="Toggle Menu"
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              ) : (
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <line x1="4" y1="12" x2="20" y2="12"></line>
+                  <line x1="4" y1="6" x2="20" y2="6"></line>
+                  <line x1="4" y1="18" x2="20" y2="18"></line>
+                </svg>
+              )}
+            </button>
+          </div>
         </div>
-        <div className="nav__cta">
-          <a className="nav__link" href="https://matrix.uniserved.com/signin?type=customer">Client login</a>
-          <button className="btn btn--primary btn--sm" onClick={onCTA}>Request demo <Arrow/></button>
+      </nav>
+
+      {/* Mobile Drawer Overlay */}
+      <div className={"nav__mobile-menu" + (menuOpen ? " nav__mobile-menu--open" : "")}>
+        <div className="nav__mobile-links">
+          {mobileLink("solutions", "Solutions")}
+          {mobileLink("services", "Services")}
+          {mobileLink("platform", "Platform")}
+          {mobileLink("industries", "Industries")}
+          {mobileLink("ecosystem", "Ecosystem")}
+          {mobileLink("work", "Work")}
+          {mobileLink("company", "Company")}
+          <Link href="/compliances" className={"nav__mobile-link" + (pathname === "/compliances" ? " nav__mobile-link--active" : "")} onClick={() => setMenuOpen(false)}>
+            Compliances
+          </Link>
+          <a className="nav__mobile-link nav__mobile-link--login" href="https://matrix.uniserved.com/signin?type=customer" onClick={() => setMenuOpen(false)}>
+            Client login
+          </a>
+          <button 
+            className="btn btn--primary" 
+            style={{ marginTop: "16px", width: "100%", justifyContent: "center" }}
+            onClick={() => {
+              setMenuOpen(false);
+              onCTA();
+            }}
+          >
+            Request demo <Arrow/>
+          </button>
         </div>
       </div>
-    </nav>
+    </>
   );
 }
 
@@ -99,6 +161,7 @@ export function Footer() {
       links: [
         { label: "About Uniserved", href: "/#company" },
         { label: "Leadership", href: "/#company" },
+        { label: "Compliances", href: "/compliances" },
         { label: "Contact", href: "/#contact" },
       ],
     },
